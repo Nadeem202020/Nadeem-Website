@@ -5,7 +5,7 @@ import "./Education.css";
 
 export default function Education({ education }) {
   const sectionRef = useRef(null);
-  const isVisible = useScrollAnimation(sectionRef, { threshold: 0.2 });
+  const isVisible = useScrollAnimation(sectionRef, { threshold: 0.15 });
 
   if (!education) return null;
 
@@ -13,12 +13,18 @@ export default function Education({ education }) {
     <section
       className={`education ${isVisible ? "section-visible" : "section-hidden"}`}
       ref={sectionRef}
+      aria-labelledby="education-heading"
     >
-      <h2 className="section-title">Education</h2>
+      <div className="section-header">
+        <span className="section-eyebrow">Academic Foundation</span>
+        <h2 id="education-heading" className="section-title">
+          Education
+        </h2>
+      </div>
 
       <div className="education-container">
         {/* Main Education Card */}
-        <div className="education-card">
+        <article className="education-card">
           <div className="education-header">
             <div className="education-info">
               <h3 className="institution">{education.institution}</h3>
@@ -28,6 +34,7 @@ export default function Education({ education }) {
 
             {/* GPA Display */}
             <div className="gpa-display">
+              <span className="gpa-label">Cumulative GPA</span>
               <span className="gpa-value">{education.gpa}</span>
               <span className="gpa-note">{education.gpaNote}</span>
             </div>
@@ -44,14 +51,23 @@ export default function Education({ education }) {
               </div>
             </div>
           )}
-        </div>
+        </article>
 
         {/* Thesis Card */}
         {education.thesis && (
-          <div className="thesis-card">
+          <article className="thesis-card">
             <div className="thesis-header">
-              <span className="thesis-label">Bachelor Thesis</span>
-              <span className="grade-badge">{education.thesis.grade}</span>
+              <div className="thesis-meta">
+                <span className="thesis-label">Bachelor Thesis</span>
+                {education.thesis.period && (
+                  <span className="thesis-period">
+                    {education.thesis.period}
+                  </span>
+                )}
+              </div>
+              <span className="grade-badge">
+                Grade: {education.thesis.grade}
+              </span>
             </div>
 
             <h3 className="thesis-title">{education.thesis.title}</h3>
@@ -60,7 +76,7 @@ export default function Education({ education }) {
             {/* Metric Callout */}
             <div className="metric-callout">
               <span className="metric-value">+52.9%</span>
-              <span className="metric-label">over Uber's LSTM baseline</span>
+              <span className="metric-label">over Uber&apos;s CNN baseline</span>
             </div>
 
             {/* Tech Tags */}
@@ -71,12 +87,7 @@ export default function Education({ education }) {
                 ))}
               </div>
             )}
-
-            {/* Period */}
-            {education.thesis.period && (
-              <p className="thesis-period">{education.thesis.period}</p>
-            )}
-          </div>
+          </article>
         )}
       </div>
     </section>

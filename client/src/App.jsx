@@ -17,62 +17,75 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="loading-container">
-        <div className="spinner"></div>
-        <p>Loading portfolio...</p>
+      <div className="loading-container" role="status" aria-live="polite">
+        <div className="spinner" aria-hidden="true"></div>
+        <p>Loading portfolio…</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="error-container">
-        <h1>Oops!</h1>
-        <p>Failed to load portfolio data: {error}</p>
+      <div className="error-container" role="alert">
+        <h1>Unable to Load Portfolio</h1>
+        <p>
+          Portfolio data could not be loaded ({error}). Refresh the page to try
+          again.
+        </p>
       </div>
     );
   }
 
   if (!data) {
     return (
-      <div className="error-container">
-        <h1>No Data</h1>
-        <p>Portfolio data could not be found.</p>
+      <div className="error-container" role="alert">
+        <h1>No Portfolio Data Available</h1>
+        <p>Portfolio data could not be found. Refresh the page to try again.</p>
       </div>
     );
   }
 
   return (
-    <main className="app">
+    <div className="app">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar />
-      <section id="hero">
-        <Hero meta={data.meta} />
-      </section>
-      <section id="about">
-        <About meta={data.meta} about={data.about} />
-      </section>
-      <section id="experience">
-        <Experience experience={data.experience} />
-      </section>
-      <section id="projects">
-        <Projects projects={data.projects} />
-      </section>
-      <section id="skills">
-        <Skills skills={data.skills?.categories || []} />
-      </section>
-      <section id="education">
-        <Education education={data.education} />
-      </section>
-      <section id="certifications">
-        <Certifications certifications={data.certifications} />
-      </section>
-      <section id="volunteering">
-        <Volunteering volunteering={data.volunteering} />
-      </section>
-      <section id="contact">
-        <Contact meta={data.meta} />
-      </section>
+      <main id="main-content">
+        <div id="hero">
+          <Hero
+            meta={data.meta}
+            education={data.education}
+            experienceCount={data.experience?.length}
+            projectsCount={data.projects?.length}
+          />
+        </div>
+        <div id="about">
+          <About meta={data.meta} about={data.about} />
+        </div>
+        <div id="experience">
+          <Experience experience={data.experience} />
+        </div>
+        <div id="projects">
+          <Projects projects={data.projects} />
+        </div>
+        <div id="skills">
+          <Skills skills={data.skills?.categories || []} />
+        </div>
+        <div id="education">
+          <Education education={data.education} />
+        </div>
+        <div id="certifications">
+          <Certifications certifications={data.certifications} />
+        </div>
+        <div id="volunteering">
+          <Volunteering volunteering={data.volunteering} />
+        </div>
+        <div id="contact">
+          <Contact meta={data.meta} />
+        </div>
+      </main>
       <Footer meta={data.meta} />
-    </main>
+    </div>
   );
 }

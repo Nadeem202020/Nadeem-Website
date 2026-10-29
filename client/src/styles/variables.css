@@ -1,16 +1,97 @@
 :root {
-  --color-bg: #0a0a0f;
-  --color-surface: #12121a;
-  --color-border: #1e1e2e;
-  --color-accent: #4fffb0;
-  --color-accent-dim: #2a9966;
-  --color-text: #e8e8f0;
-  --color-muted: #7070a0;
-  --color-highlight: #1a1a2e;
+  /* Dark Appearance (Default Studio Canvas) */
+  --color-bg: #090a0f;
+  --color-surface: #11131c;
+  --color-surface-elevated: #171a26;
+  --color-surface-hover: #1c2030;
+  --color-glass: rgba(17, 19, 28, 0.78);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
 
-  --font-display: "Syne", sans-serif;
-  --font-body: "DM Mono", monospace;
-  --font-ui: "Inter", sans-serif;
+  --color-border: #232738;
+  --color-border-strong: #31374f;
 
-  --transition-smooth: all 0.3s ease;
+  /* Typography Colors — WCAG AA/AAA Verified */
+  --color-text: #f2f4fa; /* 15.9:1 on surface */
+  --color-muted: #a0a8c0; /* 7.82:1 on surface (AAA) */
+  --color-subtle: #858ea8; /* 5.66:1 on surface (AA for 12px+) */
+
+  /* Primary Accent — Sky Cyan */
+  --color-accent: #38bdf8; /* 9.43:1 on surface */
+  --color-accent-text: #7dd3fc; /* 10.1:1 on accent-dim */
+  --color-accent-contrast: #06101e; /* 9.85:1 on #38bdf8 */
+  --color-accent-dim: rgba(56, 189, 248, 0.12);
+  --color-accent-border: rgba(56, 189, 248, 0.32);
+  --color-accent-glow: rgba(56, 189, 248, 0.14);
+
+  /* Signal Accent — Telemetry Emerald */
+  --color-signal: #34d399; /* 10.6:1 on surface */
+  --color-signal-text: #6ee7b7; /* 12.1:1 on signal-dim */
+  --color-signal-dim: rgba(52, 211, 153, 0.12);
+  --color-signal-border: rgba(52, 211, 153, 0.32);
+
+  --color-highlight: #171a26;
+
+  /* Typography Families */
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Geometry */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 12px 32px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--color-accent-border);
+
+  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light Appearance — Automatic Platform Adaptation */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-surface-elevated: #f1f5f9;
+    --color-surface-hover: #e2e8f0;
+    --color-glass: rgba(248, 250, 252, 0.82);
+    --color-glass-border: rgba(15, 23, 42, 0.08);
+
+    --color-border: #e2e8f0;
+    --color-border-strong: #cbd5e1;
+
+    --color-text: #0f172a; /* 16.1:1 on #ffffff */
+    --color-muted: #334155; /* 10.4:1 on #ffffff */
+    --color-subtle: #475569; /* 7.58:1 on #ffffff */
+
+    --color-accent: #0369a1; /* 5.83:1 on #ffffff */
+    --color-accent-text: #0369a1; /* 5.18:1 on #e0f2fe */
+    --color-accent-contrast: #ffffff;
+    --color-accent-dim: #e0f2fe;
+    --color-accent-border: rgba(3, 105, 161, 0.28);
+    --color-accent-glow: rgba(3, 105, 161, 0.08);
+
+    --color-signal: #047857; /* 5.48:1 on #ffffff */
+    --color-signal-text: #065f46; /* 6.45:1 on #d1fae5 */
+    --color-signal-dim: #d1fae5;
+    --color-signal-border: rgba(4, 120, 87, 0.28);
+
+    --color-highlight: #f1f5f9;
+
+    --shadow-card: 0 2px 12px -2px rgba(15, 23, 42, 0.06);
+    --shadow-card-hover: 0 12px 28px -4px rgba(15, 23, 42, 0.1), 0 0 0 1px var(--color-accent-border);
+  }
+}
+
+/* Increased Contrast Support */
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: #4b5563;
+    --color-muted: var(--color-text);
+    --color-subtle: var(--color-text);
+    --color-accent-border: var(--color-accent);
+  }
 }

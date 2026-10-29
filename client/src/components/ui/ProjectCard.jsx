@@ -3,51 +3,57 @@ import TagBadge from "../ui/TagBadge";
 import "./ProjectCard.css";
 
 export default function ProjectCard({ project }) {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(Boolean(project.highlight));
 
   return (
-    <div className="project-card">
-      {/* Category Badge */}
+    <article
+      className={`project-card ${project.highlight ? "is-highlighted" : ""}`}
+    >
+      {/* Category & Featured Badges */}
       <div className="card-top">
         <span className="category-badge">{project.category}</span>
         {project.highlight && (
-          <span className="highlight-badge">Highlighted</span>
+          <span className="highlight-badge">Featured System</span>
         )}
       </div>
 
       {/* Title */}
       <h3 className="project-title">{project.title}</h3>
 
-      {/* Description */}
+      {/* Summary Description */}
       <p className="project-description">{project.description}</p>
 
-      {/* Expandable Bullets */}
-      <div className={`bullets-container ${isExpanded ? "expanded" : ""}`}>
+      {/* Expandable Architecture Bullets */}
+      {isExpanded && project.bullets && project.bullets.length > 0 && (
         <ul className="bullets-list">
-          {project.bullets?.map((bullet, idx) => (
+          {project.bullets.map((bullet, idx) => (
             <li key={idx}>{bullet}</li>
           ))}
         </ul>
-      </div>
+      )}
 
       {/* Toggle Button */}
       {project.bullets && project.bullets.length > 0 && (
         <button
+          type="button"
           className="toggle-button"
+          aria-expanded={isExpanded}
           onClick={() => setIsExpanded(!isExpanded)}
         >
-          {isExpanded ? "Show Less" : "Show More"}
+          {isExpanded
+            ? "Hide Architecture Details"
+            : `View Architecture Details (${project.bullets.length})`}
         </button>
       )}
 
       {/* Tech Tags */}
       {project.tech && project.tech.length > 0 && (
-        <div className="tech-tags">
+        <div className="tech-tags" aria-label="Technologies used">
           {project.tech.map((tech, idx) => (
             <TagBadge key={idx} label={tech} />
           ))}
         </div>
       )}
-    </div>
+    </article>
   );
 }

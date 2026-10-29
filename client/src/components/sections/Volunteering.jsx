@@ -4,35 +4,32 @@ import "./Volunteering.css";
 
 export default function Volunteering({ volunteering }) {
   const sectionRef = useRef(null);
-  const isVisible = useScrollAnimation(sectionRef, { threshold: 0.2 });
+  const isVisible = useScrollAnimation(sectionRef, { threshold: 0.15 });
 
   return (
     <section
       className={`volunteering ${isVisible ? "section-visible" : "section-hidden"}`}
       ref={sectionRef}
+      aria-labelledby="volunteering-heading"
     >
-      <h2 className="section-title">Volunteering & Leadership</h2>
+      <div className="section-header">
+        <span className="section-eyebrow">Community &amp; Mentorship</span>
+        <h2 id="volunteering-heading" className="section-title">
+          Volunteering &amp; Leadership
+        </h2>
+      </div>
 
       <div className="volunteering-grid">
         {volunteering?.map((item, idx) => (
-          <div
-            key={item.id || idx}
-            className={`volunteer-card ${
-              item.role?.includes("Director") ? "elevated" : ""
-            }`}
-            style={{
-              animationDelay: `${idx * 0.1}s`,
-            }}
-          >
-            {item.role?.includes("Director") && (
-              <div className="accent-bar"></div>
-            )}
+          <article key={item.id || idx} className="volunteer-card">
+            <div className="volunteer-header">
+              <div>
+                <h3 className="volunteer-role">{item.role}</h3>
+                <p className="volunteer-organization">{item.organization}</p>
+              </div>
+              <span className="volunteer-period">{item.period}</span>
+            </div>
 
-            <h3 className="volunteer-role">{item.role}</h3>
-            <p className="volunteer-organization">{item.organization}</p>
-            <p className="volunteer-period">{item.period}</p>
-
-            {/* Bullet Points */}
             {item.bullets && item.bullets.length > 0 && (
               <ul className="volunteer-bullets">
                 {item.bullets.map((bullet, bulletIdx) => (
@@ -40,7 +37,7 @@ export default function Volunteering({ volunteering }) {
                 ))}
               </ul>
             )}
-          </div>
+          </article>
         ))}
       </div>
     </section>

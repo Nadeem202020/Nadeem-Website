@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import useScrollAnimation from "../../hooks/useScrollAnimation";
 import ProjectCard from "../ui/ProjectCard";
 import "./Projects.css";
@@ -14,52 +14,71 @@ const categories = [
   "Security / Networking",
 ];
 
-export default function Projects({ projects }) {
+export default function Projects({ projects = [] }) {
   const [activeFilter, setActiveFilter] = useState("All");
-  const [filteredProjects, setFilteredProjects] = useState(projects);
   const sectionRef = useRef(null);
   const isVisible = useScrollAnimation(sectionRef, { threshold: 0.05 });
 
-  useEffect(() => {
-    if (activeFilter === "All") {
-      setFilteredProjects(projects);
-    } else {
-      setFilteredProjects(
-        projects?.filter((project) => project.category === activeFilter),
-      );
-    }
+  const categoryCounts = useMemo(() => {
+    const counts = { All: projects.length };
+    categories.slice(1).forEach((cat) => {
+      counts[cat] = projects.filter((p) => p.category === cat).length;
+    });
+    return counts;
+  }, [projects]);
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === "All") return projects;
+    return projects.filter((project) => project.category === activeFilter);
   }, [activeFilter, projects]);
 
   return (
     <section
       className={`projects ${isVisible ? "section-visible" : "section-hidden"}`}
       ref={sectionRef}
+      aria-labelledby="projects-heading"
     >
-      <h2 className="section-title">Projects</h2>
+      <div className="section-header">
+        <span className="section-eyebrow">Engineering &amp; Research</span>
+        <h2 id="projects-heading" className="section-title">
+          Projects
+        </h2>
+      </div>
 
-      {/* Filter Bar */}
-      <div className="filter-bar">
-        {categories.map((category) => (
-          <button
-            key={category}
-            className={`filter-button ${
-              activeFilter === category ? "active" : ""
-            }`}
-            onClick={() => setActiveFilter(category)}
-          >
-            {category}
-          </button>
-        ))}
+      {/* Accessible Filter Bar */}
+      <div
+        className="filter-bar"
+        role="toolbar"
+        aria-label="Filter projects by category"
+      >
+        {categories.map((category) => {
+          const isActive = activeFilter === category;
+          const count = categoryCounts[category] ?? 0;
+          return (
+            <button
+              key={category}
+              type="button"
+              aria-pressed={isActive}
+              className={`filter-button ${isActive ? "active" : ""}`}
+              onClick={() => setActiveFilter(category)}
+            >
+              <span>{category}</span>
+              <span className="filter-count" aria-hidden="true">
+                {count}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Projects Grid */}
       <div className="projects-grid">
-        {filteredProjects?.map((project, idx) => (
+        {filteredProjects.map((project, idx) => (
           <div
             key={project.id || idx}
             className="project-card-wrapper"
             style={{
-              animationDelay: `${idx * 0.1}s`,
+              animationDelay: `${Math.min(idx * 0.06, 0.36)}s`,
             }}
           >
             <ProjectCard project={project} />
@@ -68,9 +87,9 @@ export default function Projects({ projects }) {
       </div>
 
       {/* Empty State */}
-      {filteredProjects?.length === 0 && (
+      {filteredProjects.length === 0 && (
         <div className="empty-state">
-          <p>No projects found in this category.</p>
+          <p>No projects match this filter. Select &ldquo;All&rdquo; to view all projects.</p>
         </div>
       )}
     </section>

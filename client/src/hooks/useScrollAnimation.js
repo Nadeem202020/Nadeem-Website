@@ -7,32 +7,14 @@ export default function useScrollAnimation(ref, options = {}) {
     rootMargin = "0px",
     triggerOnce = true,
   } = options;
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
 
   useEffect(() => {
     const element = ref?.current;
 
-    if (!element) {
-      return undefined;
-    }
-
-    const rect = element.getBoundingClientRect();
-    const viewportHeight =
-      window.innerHeight || document.documentElement.clientHeight;
-    const visibleHeight =
-      Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
-    const visibleRatio = visibleHeight > 0 ? visibleHeight / rect.height : 0;
-
-    if (visibleRatio >= threshold) {
-      setIsVisible(true);
-
-      if (triggerOnce) {
-        return undefined;
-      }
-    }
-
-    if (typeof IntersectionObserver === "undefined") {
-      setIsVisible(true);
+    if (!element || typeof IntersectionObserver === "undefined") {
       return undefined;
     }
 

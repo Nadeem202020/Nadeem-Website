@@ -5,24 +5,33 @@ import "./Skills.css";
 
 export default function Skills({ skills = [] }) {
   const sectionRef = useRef(null);
-  const isVisible = useScrollAnimation(sectionRef, { threshold: 0.2 });
+  const isVisible = useScrollAnimation(sectionRef, { threshold: 0.1 });
 
   return (
     <section
       className={`skills ${isVisible ? "section-visible" : "section-hidden"}`}
       ref={sectionRef}
+      aria-labelledby="skills-heading"
     >
-      <h2 className="section-title">Skills</h2>
+      <div className="section-header">
+        <span className="section-eyebrow">Technical Stack</span>
+        <h2 id="skills-heading" className="section-title">
+          Skills &amp; Technologies
+        </h2>
+      </div>
 
       <div className="skills-container">
         {Array.isArray(skills) &&
           skills.map((category, idx) => (
-            <div
-              key={idx}
-              className="skill-category"
-              style={{ animationDelay: `${idx * 0.1}s` }}
-            >
-              <h3 className="category-name">{category.name}</h3>
+            <div key={category.name || idx} className="skill-category">
+              <div className="skill-category-header">
+                <h3 className="category-name">{category.name}</h3>
+                {Array.isArray(category.skills) && (
+                  <span className="category-count" aria-hidden="true">
+                    {category.skills.length}
+                  </span>
+                )}
+              </div>
               <div className="skills-row">
                 {Array.isArray(category.skills) &&
                   category.skills.map((skill, skillIdx) => (
