@@ -13,7 +13,7 @@
   },
 
   "about": {
-    "summary": "Software Engineer and Computer Science and Engineering graduate from the German University in Cairo, with an A+ Bachelor's degree. I have shipped full-stack applications, backend microservices, data pipelines, and AI/ML systems across banking, logistics, and enterprise software, working across the complete software development life cycle (SDLC) in Agile/Scrum teams. My work spans REST and GraphQL API design, distributed systems, cloud deployment (GCP, AWS), and applied machine learning from production LLM pipelines to computer vision research. I write unit and integration tests as a habit, not an afterthought, and care about code the next engineer can actually read."
+    "summary": "Software Engineer and Computer Engineering and Science graduate from the German University in Cairo, with an A+ on my thesis. I have worked on backend services, third-party integrations, logistics software, data pipelines, and applied AI/ML across banking, logistics, and enterprise software. My work spans REST and GraphQL API design, distributed systems, cloud deployment (GCP, AWS), and applied machine learning from production LLM pipelines to computer vision research. I write unit and integration tests as a habit, not an afterthought, and care about code the next engineer can actually read."
   },
 
   "education": {
@@ -22,12 +22,17 @@
     "degree": "Bachelor of Science in Computer Engineering and Science",
     "period": "Sep 2021 – Jun 2026",
     "gpa": "1.24 / 5.0",
-    "gpaNote": "Top of class — German grading scale where 1.0 is the highest possible grade",
+    "gpaNote": "German grading scale; 1.0 is the highest possible grade",
     "thesis": {
       "title": "Vision Transformer Framework for Vehicle Intention Prediction",
       "grade": "A+",
-      "description": "Reproduced Uber's CNN baseline from the original paper, retrained it on the public Argoverse 2 autonomous driving dataset, and trained a Vision Transformer (ViT) under identical conditions to benchmark both architectures on vehicle maneuver/intention prediction. At matched training checkpoints, the ViT outperformed the CNN baseline by 52.9%.",
-      "tech": ["PyTorch", "Python", "Computer Vision", "Deep Learning"],
+      "description": "Reproduced Uber's CNN baseline from the original paper, retrained it on the public Argoverse 2 autonomous driving dataset, and trained a Vision Transformer (ViT) under identical conditions to compare the two architectures on vehicle maneuver/intention prediction. At matched training checkpoints, the ViT beat the CNN baseline by 52.9%.",
+      "tech": [
+        "PyTorch",
+        "Python",
+        "Computer Vision",
+        "Deep Learning"
+      ],
       "period": "Feb 2025 – Jun 2025"
     },
     "coursework": [
@@ -46,136 +51,189 @@
   "experience": [
     {
       "id": "exp-0",
-      "company": "Aman Raya",
-      "role": "Executive Software Engineer",
+      "company": "PwC ETIC",
+      "role": "MS Dynamics CRM Graduate Program",
       "type": "Full-time",
-      "period": "Jun 2026 – Present",
+      "period": "Oct 2026 – Present",
       "bullets": [
-        "Developing Spring Boot microservices for the Bill Payments team, integrating external billers and service providers through WSO2 to enable secure bill payment processing backed by PostgreSQL."
+        "Joined PwC ETIC's MS Dynamics CRM Graduate Program for German speakers."
       ],
-      "tech": ["Spring Boot", "PostgreSQL", "WSO2", "Java"]
-    },
-    {
-      "id": "exp-1a",
-      "company": "Turuq",
-      "role": "Software Engineer",
-      "type": "Part-time",
-      "period": "Jun 2026 – Present",
-      "bullets": [
-        "Refactored and consolidated WhatsApp, SMS, and email channels into a single modular TypeScript backend service using inheritance and polymorphism, enabling new channels to be added without modifying existing integrations, reducing code duplication, and improving maintainability.",
-        "Built a 54-test black-box integration test suite using Vitest and Supertest, exercising the communication service over HTTP while validating MongoDB side effects and outbound Graph API calls, enabling reliable regression testing and CI integration."
-      ],
-      "tech": ["TypeScript", "Vitest", "Supertest", "MongoDB", "Meta API"]
+      "tech": [
+        "MS Dynamics CRM",
+        "German"
+      ]
     },
     {
       "id": "exp-1",
+      "company": "Aman Raya",
+      "role": "Executive Software Engineer",
+      "type": "Full-time",
+      "period": "Jun 2026 – Oct 2026",
+      "bullets": [
+        "Contributed to Spring Boot microservices for Aman's Bill Payments platform, integrating external billers and service providers through WSO2 Micro Integrator and PostgreSQL so payments process securely and reliably.",
+        "Developed B2B Cash Out workflows connecting suppliers, runners, and merchants. Configured inquiry and payment services, ESB routing, response codes, wallets, and financial profiles so cash could be collected from merchants and settled to suppliers.",
+        "Contributed to migrating integration services from Apache Camel to WSO2 MI: mediation flows, configurable routing, payload transformations, centralized fault handling, and service and HTTP error mapping.",
+        "Contributed to the Mobadra/Egabi microfinance integration for bill inquiry and installment collection across Aman payment channels. The work covered XML-to-JSON contract mapping, transaction correlation, full and partial payment rules, retry and idempotency handling, SHA-256/Base64 request signing, and API throttling at 50 requests per second."
+      ],
+      "tech": [
+        "Spring Boot",
+        "WSO2 Micro Integrator",
+        "PostgreSQL",
+        "Apache Camel",
+        "Java",
+        "Microservices"
+      ]
+    },
+    {
+      "id": "exp-2",
       "company": "Turuq",
       "role": "Software Engineer",
-      "type": "Full-time",
-      "period": "Oct 2025 – Jun 2026",
+      "type": "Part-time",
+      "period": "Oct 2025 – Present",
       "bullets": [
-        "Built an embedded Shopify app using Remix, React, and Node.js that connects merchant storefronts to a logistics backend via Shopify Webhooks and the GraphQL Admin API, processing real-time order events across multiple merchant accounts.",
-        "Designed and shipped a bulk waybill generation feature that automated the end-to-end shipment creation workflow, reducing manual processing time by 80%.",
-        "Developed backend features for a courier management service built with Bun, Hono, Clerk, MongoDB, and Next.js, supporting real-time order tracking and courier dispatch.",
-        "Built a customer communication service on top of the Meta Cloud API for inbound/outbound messaging, stateful conversation workflows, and HMAC-verified webhooks, enabling automated customer notifications and order confirmations."
+        "Contributed to an embedded Shopify app built with Remix, React, and Node.js, which connects merchant storefronts to logistics through Webhooks and the GraphQL Admin API to process real-time events. Also designed a distributed OAuth token-vending and rotation system across 3 services (TypeScript) with HMAC-SHA256 request signing, replay-attack protection, in-process request coalescing, proactive refresh, and reactive HTTP 401 retries, which removed redundant token exchanges.",
+        "Moved the synchronous Shopify GraphQL fulfillment and financial settlement (markAsPaid) pipelines into asynchronous background workers with bounded concurrency, cost-aware rate-limit backoff, idempotent recovery, and MongoDB bulkWrite batching. That eliminated the 30s HTTP timeouts. Also designed and shipped bulk waybill generation, which cut manual processing time by 80%.",
+        "Worked on backend services for courier management (CMS) using Bun, Hono, Clerk, MongoDB, and Next.js for real-time tracking and dispatch. This included an immutable order-snapshot architecture with aggregation pipeline engines to preserve historical batch states, and a refactor of multi-step onboarding using ACID transactions and the Saga pattern.",
+        "Built an automated customer communication service on the Meta Cloud API: inbound and outbound messaging, stateful conversation workflows, and HMAC-verified webhooks for notifications and confirmations. Consolidated WhatsApp, SMS, and email into one TypeScript microservice using polymorphism, the Saga pattern, and a hot-reloadable multi-language template registry, so new channels and templates can be added with zero downtime.",
+        "Wrote a 54-test black-box integration suite with Vitest and Supertest. It exercises stateful conversational workflows (OTP verification, order confirmation, cancellation) over HTTP and checks MongoDB side effects and outbound Meta Graph API calls."
       ],
       "tech": [
         "Remix",
         "React",
         "Node.js",
-        "Shopify",
+        "TypeScript",
         "GraphQL",
+        "Shopify",
         "Bun",
         "Hono",
         "MongoDB",
-        "TypeScript",
-        "Meta API"
+        "Clerk",
+        "Next.js",
+        "Meta API",
+        "Vitest",
+        "Supertest"
       ]
     },
     {
-      "id": "exp-2",
+      "id": "exp-3",
       "company": "Ejada",
       "role": "Backend Developer Intern",
       "type": "Internship",
       "period": "Aug 2025",
       "bullets": [
-        "Built scalable Spring Boot microservices for a virtual banking platform, integrating Apache Kafka for asynchronous event-driven messaging and WSO2 API Gateway for secure external API routing.",
-        "Developed the REST API layer for mobile and web banking clients, implementing OAuth 2.0 authentication, role-based access control (RBAC), and request validation following secure software development lifecycle (SSDLC) practices."
+        "Contributed to Spring Boot microservices for a virtual banking platform, using Apache Kafka for asynchronous event-driven messaging and WSO2 API Gateway for secure external API routing.",
+        "Developed the REST API layer for mobile and web banking clients, with OAuth 2.0 authentication, role-based access control (RBAC), and request validation, following secure software development lifecycle (SSDLC) practices."
       ],
-      "tech": ["Spring Boot", "Apache Kafka", "WSO2", "OAuth 2.0", "Java"]
+      "tech": [
+        "Spring Boot",
+        "Apache Kafka",
+        "WSO2",
+        "OAuth 2.0",
+        "Java"
+      ]
     },
     {
-      "id": "exp-3",
+      "id": "exp-4",
       "company": "Link Development",
       "role": "Backend Developer Intern",
       "type": "Internship",
       "period": "Jul 2025 – Aug 2025",
       "bullets": [
-        "Integrated Keycloak single sign-on (SSO) into OpenKM, centralizing identity and access management within a Dockerized MSSQL environment.",
-        "Built automated backup and disaster recovery pipelines using Rclone to minimize data-loss risk and support compliance requirements.",
-        "Authored deployment and onboarding documentation that became the team's standard reference, reducing new-engineer ramp-up time by 60%."
+        "Integrated Keycloak single sign-on (SSO) into OpenKM, centralizing identity and access management in a Dockerized MSSQL environment.",
+        "Set up automated backup and disaster recovery pipelines with Rclone to cut data-loss risk and support compliance requirements.",
+        "Wrote deployment and onboarding documentation that became the team's standard reference and cut new-engineer ramp-up time by 60%."
       ],
-      "tech": ["Keycloak", "Docker", "MSSQL", "Rclone", "OpenKM"]
+      "tech": [
+        "Keycloak",
+        "Docker",
+        "MSSQL",
+        "Rclone",
+        "OpenKM"
+      ]
     },
     {
-      "id": "exp-4",
+      "id": "exp-5",
       "company": "Electrolux",
       "role": "System Development Intern",
       "type": "Internship",
       "period": "Aug 2024 – Sep 2024",
       "bullets": [
-        "Designed and built an automated quality tracking system in VBA (Excel and Access), replacing a manual process and reducing data entry time by 70% while improving reporting accuracy."
+        "Designed and built an automated quality tracking system in VBA (Excel and Access). It replaced a manual process, cut data entry time by 70%, and made reporting more accurate."
       ],
-      "tech": ["VBA", "Excel", "Access"]
+      "tech": [
+        "VBA",
+        "Excel",
+        "Access"
+      ]
     },
     {
-      "id": "exp-5",
+      "id": "exp-6",
       "company": "QNB Egypt",
       "role": "Full Stack Intern",
       "type": "Internship",
       "period": "Jul 2024",
       "bullets": [
-        "Developed a customer survey platform using Java, XHTML, and MySQL that enabled branch teams to collect, store, and review structured customer feedback."
+        "Developed a customer survey platform in Java, XHTML, and MySQL where branch teams collect, store, and review structured customer feedback."
       ],
-      "tech": ["Java", "XHTML", "MySQL"]
+      "tech": [
+        "Java",
+        "XHTML",
+        "MySQL"
+      ]
     },
     {
-      "id": "exp-6",
+      "id": "exp-7",
       "company": "BVS Company",
       "role": "Technical Intern",
       "type": "Internship",
       "period": "Jul 2024 – Sep 2024",
       "bullets": [
-        "Gained hands-on experience with IBM DataPower API Gateway, ACH payment processing workflows, and enterprise banking security protocols."
+        "Got hands-on with IBM DataPower API Gateway, ACH payment processing workflows, and enterprise banking security protocols."
       ],
-      "tech": ["IBM DataPower", "ACH", "API Gateway"]
+      "tech": [
+        "IBM DataPower",
+        "ACH",
+        "API Gateway"
+      ]
     },
     {
-      "id": "exp-7",
+      "id": "exp-8",
       "company": "The Sparks Foundation",
       "role": "Software Development Intern",
       "type": "Internship",
       "period": "Jul 2023",
       "bullets": [
-        "Developed a full-stack MERN banking application featuring user authentication, account management, and transaction history, delivering the project within a one-month sprint."
+        "Developed a full-stack MERN banking application with user authentication, account management, and transaction history, delivered in a one-month sprint."
       ],
-      "tech": ["MongoDB", "Express.js", "React", "Node.js"]
+      "tech": [
+        "MongoDB",
+        "Express.js",
+        "React",
+        "Node.js"
+      ]
     }
   ],
 
   "projects": [
     {
       "id": "proj-1",
-      "title": "Vision Transformer for Autonomous Vehicle Intention Prediction",
+      "title": "Vision Transformer Framework for Vehicle Intention Prediction",
       "category": "AI / ML",
       "highlight": true,
-      "description": "Reproduced Uber's CNN baseline and trained a Vision Transformer (ViT) on Argoverse 2 to benchmark vehicle maneuver prediction, with the ViT outperforming by 52.9%.",
+      "description": "Reproduced Uber's CNN baseline and trained a Vision Transformer (ViT) on Argoverse 2 under identical conditions to benchmark vehicle maneuver prediction, with the ViT outperforming by 52.9%.",
       "bullets": [
-        "Reproduced Uber's CNN baseline from the original paper, retrained it on the public Argoverse 2 autonomous driving dataset, and trained a Vision Transformer (ViT) under identical conditions to benchmark both architectures on vehicle maneuver/intention prediction.",
-        "Designed and implemented the full data preprocessing, temporal feature extraction, model training, and evaluation pipeline for both architectures; at matched training checkpoints, the ViT outperformed the CNN baseline by 52.9%.",
-        "Conducted comparative model benchmarking and error analysis to validate results against published research, applying rigorous experiment tracking and reproducibility practices."
+        "Reproduced Uber's CNN baseline from the original paper, retrained it on the public Argoverse 2 autonomous driving dataset, and trained a Vision Transformer (ViT) under identical conditions to compare the two architectures on vehicle maneuver/intention prediction.",
+        "Wrote the full pipeline for both models: data preprocessing, temporal feature extraction, training, and evaluation. At matched training checkpoints, the ViT beat the CNN baseline by 52.9%.",
+        "Benchmarked the two models against each other and ran error analysis to check the results against published research, with experiment tracking and reproducibility practices throughout."
       ],
-      "tech": ["PyTorch", "Python", "Vision Transformers", "Deep Learning", "Computer Vision", "Argoverse 2"]
+      "tech": [
+        "PyTorch",
+        "Python",
+        "Vision Transformers",
+        "Deep Learning",
+        "Computer Vision",
+        "Argoverse 2"
+      ]
     },
     {
       "id": "proj-2",
@@ -184,9 +242,9 @@
       "highlight": true,
       "description": "Distributed, fault-tolerant food delivery backend built as independently deployable microservices for customers, restaurants, and drivers.",
       "bullets": [
-        "Contributed to a distributed, fault-tolerant food delivery backend built as independently deployable microservices for customers, restaurants, and drivers; owned the User Service end to end — JWT authentication, BCrypt password hashing, and role-based access control.",
-        "Replaced shared-table SQL joins with OpenFeign clients for inter-service communication, published domain events over RabbitMQ, and wrote idempotent Saga-pattern consumers to update user stats on order completion and cancellation, backed by a dead-letter queue (DLQ) with three-attempt retry for fault tolerance.",
-        "Deployed the User Service on Kubernetes with health/readiness probes and a headless StatefulSet for Postgres; added Prometheus metrics with a Grafana dashboard and structured Loki logs with MDC fields for full observability."
+        "Built a distributed, fault-tolerant food delivery backend as independently deployable microservices for customers, restaurants, and drivers. I owned the User Service end to end: JWT authentication, BCrypt password hashing, and role-based access control.",
+        "Replaced shared-table SQL joins with OpenFeign clients for inter-service communication, published domain events over RabbitMQ, and wrote idempotent Saga-pattern consumers that update user stats on order completion and cancellation. A dead-letter queue (DLQ) with three-attempt retry handles failures.",
+        "Deployed the User Service on Kubernetes with health and readiness probes and a headless StatefulSet for Postgres. Added Prometheus metrics with a Grafana dashboard, and structured Loki logs with MDC fields for observability."
       ],
       "tech": [
         "Spring Boot",
@@ -196,7 +254,8 @@
         "RabbitMQ",
         "Feign",
         "Kubernetes",
-        "Prometheus"
+        "Prometheus",
+        "Grafana"
       ]
     },
     {
@@ -204,13 +263,20 @@
       "title": "Agentic NDA Contract Analysis System",
       "category": "AI / ML",
       "highlight": true,
-      "description": "Agentic contract review pipeline with reasoning, policy, orchestration, and logging components — an applied RAG and agentic workflow system for legal document analysis.",
+      "description": "Applied retrieval-augmented generation (RAG) and agentic workflow system for legal document analysis with reasoning, policy, orchestration, and logging components.",
       "bullets": [
-        "Contributed to a 5-member team building an agentic contract review pipeline with reasoning, policy, orchestration, and logging components — an applied retrieval-augmented generation (RAG) and agentic workflow system for legal document analysis.",
-        "Fine-tuned a Qwen large language model (LLM) using QLoRA parameter-efficient fine-tuning on the ContractNLI benchmark to classify 17 legal hypotheses per contract as ENTAILED, CONTRADICTED, or NOT MENTIONED.",
-        "Built the vector embedding and semantic search layer for retrieval over contract clauses using a vector database, focusing on output reliability and grounding across real-world legal documents."
+        "Contributed to an agentic contract review pipeline built by a 5-member team, with reasoning, policy, orchestration, and logging components. It is an applied retrieval-augmented generation (RAG) and agentic workflow system for legal document analysis.",
+        "Fine-tuned a Qwen large language model (LLM) with QLoRA parameter-efficient fine-tuning on the ContractNLI benchmark to classify 17 legal hypotheses per contract as ENTAILED, CONTRADICTED, or NOT MENTIONED.",
+        "Built the vector embedding and semantic search layer that retrieves contract clauses from a vector database, with a focus on output reliability and grounding across real-world legal documents."
       ],
-      "tech": ["LLMs", "QLoRA", "LangChain", "Agentic AI", "NLP", "Vector Search"]
+      "tech": [
+        "LLMs",
+        "QLoRA",
+        "LangChain",
+        "Agentic AI",
+        "NLP",
+        "Vector Search"
+      ]
     },
     {
       "id": "proj-4",
@@ -223,12 +289,16 @@
         "Built the response engine that watches incoming traffic and automatically steps up from monitoring to rate limiting to blocking IPs as an attack progresses.",
         "Integrated with Linux iptables to drop malicious traffic at the kernel level, with a scoring system to avoid blocking legitimate users."
       ],
-      "tech": ["Python", "iptables", "Docker"]
+      "tech": [
+        "Python",
+        "iptables",
+        "Docker"
+      ]
     },
     {
       "id": "proj-5",
       "title": "Athletic Tournament Management System",
-      "category": "IT Project Management",
+      "category": "Project Management",
       "highlight": false,
       "description": "Digital tournament management system for GUC students and staff.",
       "bullets": [
@@ -236,18 +306,22 @@
         "Delivered a Project Charter, Scope Statement, and a three-level Work Breakdown Structure with 10+ sub-activities.",
         "Mapped stakeholder interests and set up a Jira board simulation translating WBS elements into epics, tasks, and subtasks with owners and dependencies."
       ],
-      "tech": ["IT Project Management"]
+      "tech": [
+        "Project Management",
+        "Jira",
+        "Stakeholder Analysis"
+      ]
     },
     {
       "id": "proj-6",
       "title": "Real-Time Stock Analytics Platform",
       "category": "Data Engineering",
       "highlight": true,
-      "description": "End-to-end data engineering pipeline using Apache Airflow for orchestration and Apache Kafka with PySpark for real-time market data stream processing.",
+      "description": "End-to-end data engineering pipeline using Apache Airflow for workflow orchestration and Apache Kafka with PySpark for real-time market data stream processing.",
       "bullets": [
-        "Contributed to an end-to-end data engineering pipeline using Apache Airflow for workflow orchestration and Apache Kafka with PySpark for real-time market data stream processing.",
-        "Stored processed data in PostgreSQL and helped integrate a LangChain Text-to-SQL agent for natural language querying over the warehouse; fully containerized with Docker and cloud-deployed.",
-        "Built interactive Apache Superset dashboards to visualize streaming market data and pipeline health metrics for data-driven monitoring."
+        "Built an end-to-end data engineering pipeline that uses Apache Airflow for workflow orchestration and Apache Kafka with PySpark to process real-time market data streams.",
+        "Stored processed data in PostgreSQL and added a LangChain Text-to-SQL agent for natural language queries over the warehouse. The whole stack is containerized with Docker and cloud-deployed.",
+        "Built Apache Superset dashboards to visualize streaming market data and pipeline health metrics for monitoring."
       ],
       "tech": [
         "Kafka",
@@ -264,24 +338,30 @@
       "title": "Graph-RAG Travel Assistant",
       "category": "AI / ML",
       "highlight": false,
-      "description": "Knowledge graph from 50,000+ hotel reviews with hybrid retrieval combining vector similarity search and Cypher-based graph traversal.",
+      "description": "Knowledge graph from 50,000+ hotel reviews using NER, with hybrid retrieval combining vector similarity search with Cypher graph traversal.",
       "bullets": [
-        "Contributed to a knowledge graph built from 50,000+ hotel reviews with named entity recognition (NER) and a Streamlit frontend for interactive querying.",
-        "Helped design a hybrid retrieval layer combining vector similarity search with Cypher-based graph traversal to ground LLM answers in structured data, reducing hallucination.",
-        "Added SHAP and LIME explainability (XAI) to the underlying ML models to make recommendations interpretable and auditable."
+        "Built a knowledge graph from 50,000+ hotel reviews using named entity recognition (NER), with a Streamlit frontend for interactive querying.",
+        "Designed a hybrid retrieval layer that combines vector similarity search with Cypher-based graph traversal, so LLM answers are grounded in structured data and hallucinate less.",
+        "Added SHAP and LIME explainability (XAI) to the underlying ML models so recommendations can be interpreted and audited."
       ],
-      "tech": ["Python", "Neo4j", "LangChain", "Explainable AI"]
+      "tech": [
+        "Python",
+        "Neo4j",
+        "LangChain",
+        "Explainable AI",
+        "Streamlit"
+      ]
     },
     {
       "id": "proj-8",
       "title": "All-in-One Vacation Platform",
       "category": "Full Stack",
       "highlight": false,
-      "description": "Full-stack travel booking platform with flight/hotel search, promo codes, Stripe payments, and Amadeus live booking integration.",
+      "description": "Full-stack travel booking platform where users search and book flights and hotels, apply promo codes, and get personalized recommendations.",
       "bullets": [
-        "Contributed to a full-stack travel booking platform where users can search and book flights and hotels, apply promo codes, and receive personalized recommendations.",
-        "Integrated Stripe for payment processing and Amadeus for live flight and hotel booking data via third-party API integration.",
-        "Worked in an Agile team using Git version control and GitHub for collaboration, contributing across the MERN stack from API design to frontend components."
+        "Developed a full-stack travel booking platform where users search and book flights and hotels, apply promo codes, and get personalized recommendations.",
+        "Integrated Stripe for payments and Amadeus for live flight and hotel booking data.",
+        "Worked in an Agile team using Git and GitHub, contributing across the MERN stack from API design to frontend components."
       ],
       "tech": [
         "MongoDB",
@@ -297,13 +377,18 @@
       "title": "Embedded Auto Lane Detection",
       "category": "Embedded",
       "highlight": false,
-      "description": "Real-time lane detection system written in C interfacing directly with hardware drivers on an embedded platform.",
+      "description": "Real-time lane detection system in C interfacing directly with hardware drivers on an embedded platform.",
       "bullets": [
-        "Contributed to a real-time lane detection system written in C that interfaced directly with hardware drivers on an embedded platform, working within tight memory and real-time processing constraints.",
-        "Helped implement the image processing and signal processing logic to identify lane boundaries and feed steering signals to the navigation layer.",
-        "Tested the system under varying lighting and road conditions to validate detection reliability and robustness."
+        "Wrote a real-time lane detection system in C that talks directly to hardware drivers on an embedded platform, within tight memory and real-time processing limits.",
+        "Implemented the image and signal processing logic that finds lane boundaries and sends steering signals to the navigation layer.",
+        "Tested the system under varying lighting and road conditions to check detection reliability and robustness."
       ],
-      "tech": ["C", "Computer Vision", "Embedded Systems", "Hardware Integration"]
+      "tech": [
+        "C",
+        "Computer Vision",
+        "Embedded Systems",
+        "Hardware Integration"
+      ]
     },
     {
       "id": "proj-10",
@@ -312,24 +397,32 @@
       "highlight": false,
       "description": "Academic management system with a normalized relational database schema and 50+ stored procedures, views, triggers, and functions.",
       "bullets": [
-        "Contributed to an academic management system with a normalized relational database schema and 50+ stored procedures, views, triggers, and functions.",
-        "Automated registration, graduation checks, and academic probation rules at the database layer to enforce business logic consistently across the application.",
-        "Helped build a role-based web portal with separate views and permissions for students, advisors, and administrators."
+        "Built an academic management system with a normalized relational database schema and 50+ stored procedures, views, triggers, and functions.",
+        "Automated registration, graduation checks, and academic probation rules in the database layer so business logic stays consistent across the application.",
+        "Built a role-based web portal with separate views and permissions for students, advisors, and administrators."
       ],
-      "tech": ["SQL Server", "JavaScript", "HTML", "CSS"]
+      "tech": [
+        "SQL Server",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
     },
     {
       "id": "proj-11",
       "title": "Donation Ecosystem Platform",
       "category": "Full Stack",
       "highlight": false,
-      "description": "Platform connecting donors with NGOs with accessible React prototype following WCAG standards.",
+      "description": "Platform connecting donors with NGOs, with a responsive and accessible React prototype following WCAG standards.",
       "bullets": [
-        "Contributed to a platform connecting donors with NGOs, taking part in requirements gathering across stakeholder groups and overall system design.",
-        "Helped deliver a responsive, accessible React prototype covering donor registration, campaign browsing, and NGO profiles, following web accessibility (WCAG) standards.",
-        "Coordinated with teammates to align reusable, component-based UI architecture with the agreed data model and user flows."
+        "Designed a platform connecting donors with NGOs, and took part in requirements gathering across stakeholder groups and in the overall system design.",
+        "Delivered a responsive React prototype covering donor registration, campaign browsing, and NGO profiles, following web accessibility (WCAG) standards.",
+        "Coordinated with teammates to match the reusable, component-based UI architecture to the agreed data model and user flows."
       ],
-      "tech": ["React.js", "Accessibility (WCAG)"]
+      "tech": [
+        "React.js",
+        "Accessibility (WCAG)"
+      ]
     },
     {
       "id": "proj-12",
@@ -338,11 +431,36 @@
       "highlight": false,
       "description": "Turn-based survival game in Java applying OOP principles and MVC software architecture.",
       "bullets": [
-        "Contributed to a turn-based survival game in Java applying object-oriented programming (OOP) principles and MVC software architecture.",
-        "Helped build the core game loop, grid-based map, and entity interaction system covering players, enemies, and collectibles.",
-        "Implemented a custom GUI and thorough exception handling to keep game state consistent across edge cases."
+        "Built a turn-based survival game in Java using object-oriented programming (OOP) principles and MVC architecture.",
+        "Wrote the core game loop, grid-based map, and entity interaction system for players, enemies, and collectibles.",
+        "Implemented a custom GUI and exception handling to keep game state consistent across edge cases."
       ],
-      "tech": ["Java", "OOP", "MVC Architecture"]
+      "tech": [
+        "Java",
+        "OOP",
+        "MVC Architecture"
+      ]
+    },
+    {
+      "id": "proj-13",
+      "title": "Super Fitness",
+      "category": "Full Stack",
+      "highlight": false,
+      "description": "Mobile workout and nutrition logging application with voice/text input and an AI interpretation pipeline.",
+      "bullets": [
+        "Status: planning and implementation in progress. The planned first version covers workout and nutrition logging, with manual text or voice input and AI-assisted interpretation.",
+        "The planned architecture is a React Native frontend with Expo Go, a separate Node.js/Express backend, Clerk authentication, and MongoDB. The intended AI pipeline combines speech recognition, contextual correction, and structured extraction."
+      ],
+      "tech": [
+        "React Native",
+        "Expo",
+        "Node.js",
+        "Express",
+        "TypeScript",
+        "MongoDB",
+        "Clerk",
+        "AI Pipelines"
+      ]
     }
   ],
 
@@ -355,16 +473,21 @@
           "Spring Boot",
           "Node.js",
           "Express.js",
+          "Hono",
+          "Bun",
           "TypeScript",
           "REST APIs",
           "GraphQL",
           "OAuth 2.0",
           "Microservices",
           "Event-Driven Architecture",
+          "Saga Pattern",
           "Message Queues (Kafka, RabbitMQ)",
           "Webhooks",
           "WSO2",
-          "IBM DataPower"
+          "Apache Camel",
+          "IBM DataPower",
+          "Keycloak"
         ]
       },
       {
@@ -417,21 +540,6 @@
         ]
       },
       {
-        "name": "Cloud & DevOps",
-        "skills": [
-          "Docker",
-          "Kubernetes",
-          "Git",
-          "GitHub",
-          "Linux",
-          "GCP",
-          "AWS (EC2, S3, RDS)",
-          "CI/CD Pipelines",
-          "Prometheus",
-          "Grafana"
-        ]
-      },
-      {
         "name": "Frontend",
         "skills": [
           "React",
@@ -445,10 +553,28 @@
         ]
       },
       {
+        "name": "Cloud & DevOps",
+        "skills": [
+          "Docker",
+          "Kubernetes",
+          "Git",
+          "GitHub",
+          "Linux",
+          "GCP",
+          "AWS (EC2, S3, RDS)",
+          "CI/CD Pipelines",
+          "Prometheus",
+          "Grafana",
+          "Loki",
+          "Rclone"
+        ]
+      },
+      {
         "name": "Testing & Quality Assurance",
         "skills": [
           "Unit Testing",
           "Integration Testing",
+          "Black-Box Testing",
           "Vitest",
           "Supertest",
           "Postman",
@@ -457,7 +583,7 @@
         ]
       },
       {
-        "name": "Languages",
+        "name": "Programming Languages",
         "skills": [
           "Java",
           "Python",
@@ -466,18 +592,22 @@
           "C",
           "C++",
           "SQL",
+          "VBA",
           "HTML",
           "CSS"
         ]
       },
       {
-        "name": "Concepts",
+        "name": "Methodologies & Concepts",
         "skills": [
           "Agile/Scrum",
+          "Kanban",
           "SDLC",
+          "SSDLC",
           "System Design",
           "Distributed Systems",
           "Object-Oriented Design (OOP)",
+          "MVC",
           "Design Patterns",
           "Data Structures and Algorithms",
           "Code Review",
@@ -497,17 +627,17 @@
     },
     {
       "title": "Web Development",
-      "issuer": "Microsoft & Sprints",
+      "issuer": "Microsoft and Sprints",
       "date": "October 2025"
     },
     {
       "title": "Machine Learning and AI",
-      "issuer": "Microsoft & Sprints",
+      "issuer": "Microsoft and Sprints",
       "date": "September 2025"
     },
     {
       "title": "DevOps",
-      "issuer": "Microsoft & Sprints",
+      "issuer": "Microsoft and Sprints",
       "date": "August 2025"
     },
     {
@@ -539,16 +669,16 @@
       "organization": "IEEE GUC Student Branch",
       "period": "Sep 2024 – Jul 2025",
       "bullets": [
-        "Led and managed a 40-person cross-functional team to plan and deliver 36 technical sessions across the academic year, reaching over 200 students covering curriculum design, stakeholder communication, and team leadership."
+        "Led a 40-person cross-functional team that planned and delivered 36 technical sessions over the academic year, reaching over 200 students. The role covered curriculum design, stakeholder communication, and team leadership."
       ]
     },
     {
       "id": "vol-2",
       "role": "Junior Teaching Assistant",
-      "organization": "GUC — Introduction to Programming (CSEN 102)",
+      "organization": "GUC, Introduction to Programming (CSEN 102)",
       "period": "Sep 2023 – Jan 2024",
       "bullets": [
-        "Ran weekly Python lab sessions for 20+ students covering data structures, algorithms, and object-oriented programming fundamentals."
+        "Ran weekly Python lab sessions for 20+ students on data structures, algorithms, and object-oriented programming fundamentals."
       ]
     }
   ]
