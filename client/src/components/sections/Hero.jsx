@@ -187,7 +187,7 @@ export default function Hero({
         <div className="hero-status-pill">
           <span className="status-dot" aria-hidden="true"></span>
           <span className="status-text">
-            Currently at <strong>PwC ETIC</strong> &amp; <strong>Turuq</strong>
+            Currently at <strong>PwC ETIC</strong>
           </span>
         </div>
 
