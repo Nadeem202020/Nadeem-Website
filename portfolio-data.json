@@ -89,7 +89,7 @@
       "company": "Turuq",
       "role": "Software Engineer",
       "type": "Part-time",
-      "period": "Oct 2025 – Present",
+      "period": "Oct 2025 – Oct 2026",
       "bullets": [
         "Contributed to an embedded Shopify app built with Remix, React, and Node.js, which connects merchant storefronts to logistics through Webhooks and the GraphQL Admin API to process real-time events. Also designed a distributed OAuth token-vending and rotation system across 3 services (TypeScript) with HMAC-SHA256 request signing, replay-attack protection, in-process request coalescing, proactive refresh, and reactive HTTP 401 retries, which removed redundant token exchanges.",
         "Moved the synchronous Shopify GraphQL fulfillment and financial settlement (markAsPaid) pipelines into asynchronous background workers with bounded concurrency, cost-aware rate-limit backoff, idempotent recovery, and MongoDB bulkWrite batching. That eliminated the 30s HTTP timeouts. Also designed and shipped bulk waybill generation, which cut manual processing time by 80%.",
