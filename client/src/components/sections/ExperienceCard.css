@@ -114,6 +114,7 @@
   font-size: 0.825rem;
   color: var(--color-subtle);
   margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .job-type {
@@ -210,6 +211,10 @@
     flex-direction: row;
     align-items: center;
     gap: 0.65rem;
+  }
+
+  .toggle-button {
+    min-height: 44px;
   }
 }
 

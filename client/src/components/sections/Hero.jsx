@@ -5,7 +5,7 @@ import "./Hero.css";
 const titles = [
   "Software Engineer",
   "Backend & Distributed Systems",
-  "Enterprise Integrations & APIs",
+  "Dynamics 365 CE & Power Platform",
   "Data Pipelines & Applied AI/ML",
 ];
 
@@ -17,15 +17,14 @@ function getInitialReducedMotion() {
 export default function Hero({
   meta,
   education,
+  experience = [],
   experienceCount = 9,
   projectsCount = 13,
 }) {
   const sectionRef = useRef(null);
-  const audioCtxRef = useRef(null);
   const [titleIndex, setTitleIndex] = useState(0);
   const [displayedTitle, setDisplayedTitle] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [audioReady, setAudioReady] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     getInitialReducedMotion,
   );
@@ -34,65 +33,6 @@ export default function Hero({
     threshold: 0.15,
     triggerOnce: false,
   });
-
-  const initAudio = () => {
-    if (audioCtxRef.current) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      audioCtxRef.current = new AudioCtx();
-      audioCtxRef.current.resume().then(() => setAudioReady(true));
-    } catch {
-      // AudioContext not supported
-    }
-  };
-
-  const playSound = (deleting = false) => {
-    const ctx = audioCtxRef.current;
-    if (!ctx || ctx.state !== "running") return;
-
-    try {
-      const now = ctx.currentTime;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.connect(g);
-      g.connect(ctx.destination);
-
-      o.type = "sine";
-      o.frequency.value = deleting ? 420 : 880;
-
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-
-      o.start(now);
-      o.stop(now + 0.09);
-    } catch {
-      // silently fail
-    }
-  };
-
-  // Unlock audio on first user interaction anywhere on the page
-  useEffect(() => {
-    const unlock = () => {
-      initAudio();
-      window.removeEventListener("click", unlock);
-      window.removeEventListener("keydown", unlock);
-      window.removeEventListener("touchstart", unlock);
-      window.removeEventListener("scroll", unlock);
-    };
-
-    window.addEventListener("click", unlock, { passive: true });
-    window.addEventListener("keydown", unlock, { passive: true });
-    window.addEventListener("touchstart", unlock, { passive: true });
-    window.addEventListener("scroll", unlock, { passive: true });
-
-    return () => {
-      window.removeEventListener("click", unlock);
-      window.removeEventListener("keydown", unlock);
-      window.removeEventListener("touchstart", unlock);
-      window.removeEventListener("scroll", unlock);
-    };
-  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return undefined;
@@ -114,7 +54,6 @@ export default function Hero({
     const timer = setTimeout(
       () => {
         if (isDeleting) {
-          if (displayedTitle.length > 0) playSound(true);
           setDisplayedTitle(
             currentTitle.substring(0, displayedTitle.length - 1),
           );
@@ -123,7 +62,6 @@ export default function Hero({
             setTitleIndex((prev) => (prev + 1) % titles.length);
           }
         } else if (displayedTitle.length < currentTitle.length) {
-          playSound(false);
           setDisplayedTitle(
             currentTitle.substring(0, displayedTitle.length + 1),
           );
@@ -138,20 +76,22 @@ export default function Hero({
       clearTimeout(timer);
       if (deleteTimer) clearTimeout(deleteTimer);
     };
-  }, [
-    displayedTitle,
-    isDeleting,
-    titleIndex,
-    isVisible,
-    audioReady,
-    prefersReducedMotion,
-  ]);
+  }, [displayedTitle, isDeleting, titleIndex, isVisible, prefersReducedMotion]);
 
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   const activeTitleText = prefersReducedMotion ? titles[0] : displayedTitle;
+
+  const currentCompanies = experience
+    .filter((item) => item.period?.toLowerCase().includes("present"))
+    .map((item) => item.company)
+    .filter(Boolean);
+  const currentLabel =
+    currentCompanies.length > 0
+      ? currentCompanies.join(" · ")
+      : "PwC Middle East — ETIC";
 
   const proofMetrics = [
     {
@@ -167,7 +107,7 @@ export default function Hero({
     {
       value: `${experienceCount}`,
       label: "Engineering Roles",
-      detail: "PwC, Aman Raya, Turuq & more",
+      detail: "PwC, Turuq, Aman Raya & more",
     },
     {
       value: `${projectsCount}`,
@@ -187,7 +127,7 @@ export default function Hero({
         <div className="hero-status-pill">
           <span className="status-dot" aria-hidden="true"></span>
           <span className="status-text">
-            Currently at <strong>PwC ETIC</strong>
+            Currently at <strong>{currentLabel}</strong>
           </span>
         </div>
 

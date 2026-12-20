@@ -60,6 +60,7 @@
   font-size: 0.85rem;
   color: var(--color-subtle);
   margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 /* GPA Display */
@@ -92,6 +93,7 @@
   color: var(--color-text);
   letter-spacing: -0.03em;
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
 .gpa-note {
@@ -162,6 +164,7 @@
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--color-subtle);
+  font-variant-numeric: tabular-nums;
 }
 
 .grade-badge {
@@ -215,6 +218,7 @@
   color: var(--color-signal-text);
   letter-spacing: -0.03em;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .metric-label {

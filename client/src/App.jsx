@@ -56,6 +56,7 @@ export default function App() {
           <Hero
             meta={data.meta}
             education={data.education}
+            experience={data.experience}
             experienceCount={data.experience?.length}
             projectsCount={data.projects?.length}
           />

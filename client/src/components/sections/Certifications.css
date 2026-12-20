@@ -32,8 +32,7 @@
 }
 
 .certification-card:hover {
-  border-color: var(--color-accent-border);
-  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
 }
 
 .cert-meta {

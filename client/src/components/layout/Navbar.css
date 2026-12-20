@@ -15,15 +15,16 @@
 
 .navbar.scrolled {
   background-color: var(--color-glass);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   border-bottom-color: var(--color-glass-border);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-navbar);
 }
 
 /* Reduced Transparency Fallback (HIG Accessibility) */
 @media (prefers-reduced-transparency: reduce) {
-  .navbar.scrolled {
+  .navbar.scrolled,
+  .mobile-menu {
     background-color: var(--color-surface);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -104,7 +105,7 @@
 
 .nav-link:hover {
   color: var(--color-text);
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--color-hover-tint);
 }
 
 .nav-link.active {
@@ -197,12 +198,14 @@
   top: 100%;
   left: 0;
   right: 0;
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-glass);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-bottom: 1px solid var(--color-glass-border);
   padding: 1rem 1.5rem 1.5rem;
   flex-direction: column;
   gap: 0.35rem;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-navbar);
 }
 
 @media (max-width: 960px) {

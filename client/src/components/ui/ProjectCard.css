@@ -22,9 +22,11 @@
 }
 
 .project-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-border-strong);
+}
+
+.project-card.is-highlighted:hover {
+  border-color: var(--color-accent-border);
 }
 
 /* Card Top Badges */
@@ -151,6 +153,12 @@
 }
 
 /* Responsive */
+@media (max-width: 768px) {
+  .toggle-button {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 480px) {
   .project-card {
     padding: 1.25rem;

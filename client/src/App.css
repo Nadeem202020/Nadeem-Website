@@ -134,6 +134,10 @@
   line-height: 1.15;
 }
 
+.section-header .section-title {
+  margin-bottom: 0;
+}
+
 section {
   padding: 4.5rem 2rem;
   max-width: 1200px;

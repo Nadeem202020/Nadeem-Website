@@ -81,7 +81,7 @@ export default function Footer({ meta }) {
       href: meta?.github || "https://github.com/Nadeem202020",
       external: true,
     },
-  ];
+  ].filter((link) => Boolean(link.href));
 
   return (
     <footer className="footer">

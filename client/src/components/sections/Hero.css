@@ -210,6 +210,7 @@
   color: var(--color-text);
   letter-spacing: -0.03em;
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
 .telemetry-label {
