@@ -2,7 +2,7 @@
   "meta": {
     "name": "Nadeem Mohamed Soliman",
     "title": "Software Engineer",
-    "tagline": "Building full-stack applications, backend microservices, data pipelines, and AI/ML systems.",
+    "tagline": "Building backend microservices, full-stack applications, data pipelines, applied AI/ML, and Microsoft Dynamics 365 CE / Power Platform solutions.",
     "email": "nadeemmohammed12346@gmail.com",
     "phone": "+20 100 955 9273",
     "linkedin": "https://linkedin.com/in/nadeem-soliman",
@@ -13,7 +13,7 @@
   },
 
   "about": {
-    "summary": "Software Engineer and Computer Engineering and Science graduate from the German University in Cairo, with an A+ on my thesis. I have worked on backend services, third-party integrations, logistics software, data pipelines, and applied AI/ML across banking, logistics, and enterprise software. My work spans REST and GraphQL API design, distributed systems, cloud deployment (GCP, AWS), and applied machine learning from production LLM pipelines to computer vision research. I write unit and integration tests as a habit, not an afterthought, and care about code the next engineer can actually read."
+    "summary": "Software Engineer and Computer Engineering and Science graduate from the German University in Cairo, with an A+ on my thesis. I have worked on backend microservices, enterprise payment and third-party API integrations, logistics and e-commerce platforms, data pipelines, applied AI/ML, and Microsoft Dynamics 365 Customer Engagement (CE) / Power Platform development. My work spans REST and GraphQL API design, distributed systems, cloud deployment (GCP, AWS), and applied machine learning from production LLM pipelines to computer vision research. I write unit and integration tests as a habit, not an afterthought, and care about code the next engineer can actually read."
   },
 
   "education": {
@@ -51,20 +51,63 @@
   "experience": [
     {
       "id": "exp-0",
-      "company": "PwC ETIC",
-      "role": "MS Dynamics CRM Graduate Program",
+      "company": "PwC Middle East — ETIC",
+      "role": "Microsoft Dynamics 365 CE Graduate Program Intern / Trainee",
       "type": "Full-time",
       "period": "Oct 2026 – Present",
       "bullets": [
-        "Joined PwC ETIC's MS Dynamics CRM Graduate Program for German speakers."
+        "Built hands-on C# server-side extensibility exercises in Visual Studio (OOP, exception handling, debugging), implementing Dynamics 365 Plugins with Microsoft.Xrm.Sdk to read Dataverse entity attributes and handle CRM records, Custom Workflow Activities with System.Activities, and standalone C# console apps connecting to Dataverse via Microsoft.Xrm.Tooling.Connector to configure connections and diagnose authentication and connectivity failures.",
+        "In progress: built and tested JavaScript web resources and Dynamics 365 Client API form event handlers (OnLoad, OnSave, and field OnChange) using FormContext (executionContext.getFormContext, formContext.getAttribute, getValue) to read Contact attributes and debug namespace notation, handler bindings, and field/attribute dependencies.",
+        "Practiced Microsoft Dataverse relational data modeling (tables, columns, table relationships, entity attributes, views, and forms) and model-driven app configuration across the Power Apps Maker Portal, Power Platform Admin Center, and a dedicated Dynamics 365 Sales environment.",
+        "Completed hands-on Power Automate training covering trigger-based cloud flows, conditional branching, actions, and integration patterns, alongside PwC's Dynamics 365 and PowerApps Developer training track."
       ],
       "tech": [
-        "MS Dynamics CRM",
-        "German"
+        "C#",
+        "JavaScript",
+        "Microsoft.Xrm.Sdk",
+        "Microsoft.Xrm.Tooling.Connector",
+        "Dynamics 365 Client API",
+        "Microsoft Dynamics 365 CE",
+        "Dataverse",
+        "Power Apps",
+        "Power Automate"
       ]
     },
     {
       "id": "exp-1",
+      "company": "Turuq",
+      "role": "Software Engineer",
+      "type": "Part-time",
+      "period": "Oct 2025 – Present",
+      "bullets": [
+        "Built a greenfield Meta Cloud API WhatsApp messaging service with HMAC-verified webhooks, stateful conversation state machines, and RSA/AES-encrypted WhatsApp Flows, then consolidated WhatsApp, SMS (SMSMisr), and email into a unified TypeScript microservice using channel polymorphism, HMAC-SHA256 replay-protected endpoints, a Saga coordinator, and a zero-downtime hot-reloadable multi-language template registry. Hardened OTP workflows (stateful customer_verification with 14-day TTL, cooldowns, rolling 5/day limit, HMAC-keyed OTP hashing, and masked logs), added targeted Meta retry and fallback handling with atomic warehouse stock restoration on WhatsApp cancellation, and expanded automated testing from a 54-test black-box Vitest and Supertest suite to 52 test files (313 tests).",
+        "Delivered the end-to-end public order tracking platform with lookup, OTP send, and OTP verify routes using strict projection whitelisting to keep PII behind verified session tokens, paired with a standalone Next.js App Router tracking interface featuring Arabic RTL and English locales, light/dark themes, an OTP verification modal with cooldown feedback, and dynamic delivery steppers.",
+        "Built an embedded Shopify merchant app from scratch using Remix, React, Node.js, and Shopify Polaris connected to Turuq logistics via Webhooks and the Shopify Admin GraphQL API (upgraded to 2026-07). Shipped store onboarding, cross-page multi-select orders, variant inventory syncing, enhanced order financials (total_outstanding, prepaid and gift-card tracking, partial-delivery discount allocation), and bulk waybill PDF generation that cut manual processing time by 80%.",
+        "Audited every outbound Shopify API call across 4 repositories ahead of Shopify's expiring offline token mandate and fixed 4 security vulnerabilities (an auth null bypass, spoofable connect flow replaced by 6-character TRQ connection codes with merchant disconnect approval, a credential-leaking route, and access tokens exposed in browser payloads). Deployed centralized OAuth token vending and rotation across 3 TypeScript services with HMAC-SHA256 request signing, per-shop request coalescing, reactive HTTP 401 retries, zero-relogin migration, and proactive daily refresh.",
+        "Moved synchronous Shopify GraphQL fulfillment and financial settlement (markAsPaid) pipelines into asynchronous background workers with bounded concurrency, jittered exponential backoff, cost-aware rate-limit handling, idempotent recovery, and MongoDB bulkWrite batching, eliminating 30s HTTP timeouts. Benchmarked 256 live orders and cut fulfillment runtime by 48% (9.47s vs. 18.16s) and financial closure by 25%–35% with 0 throttles.",
+        "Built Courier Management System (CMS) backend services in Bun, Hono, Clerk, MongoDB, and Next.js for real-time tracking and dispatch, including Clerk RBAC guards, MongoDB ACID and Saga staff onboarding, pickup/drop-off batch and returns workflows, and an immutable order-snapshot model captured on batch closure. On the Warehouse Management System (WMS), ran on-site warehouse root-cause analysis, added multi-company filtering and MongoDB aggregation pagination, and fixed fulfillment unlocking and product utility edge cases.",
+        "Led architecture reviews, empirical data audits, and product prototypes reviewed with the CTO and Tech Lead: audited 65,605 WhatsApp sessions and built a live hybrid WhatsApp AI agent PoC (Chatbase Chat API v2 with read-only endpoints and 5-reply rate caps covering 99.61% of sessions); audited 406,800 orders and 297,978 WhatsApp sessions to design customer identity matching (91.1% resolution across 231,283 customers) and a 126,420-order COD risk-scoring backtest; mapped 14 order-creation paths into a Store Integration Standard; and prototyped real-time courier status updates."
+      ],
+      "tech": [
+        "Remix",
+        "React",
+        "Node.js",
+        "TypeScript",
+        "GraphQL",
+        "Shopify",
+        "Shopify Polaris",
+        "Bun",
+        "Hono",
+        "MongoDB",
+        "Clerk",
+        "Next.js",
+        "Meta Cloud API",
+        "Vitest",
+        "Supertest"
+      ]
+    },
+    {
+      "id": "exp-2",
       "company": "Aman Raya",
       "role": "Executive Software Engineer",
       "type": "Full-time",
@@ -82,36 +125,6 @@
         "Apache Camel",
         "Java",
         "Microservices"
-      ]
-    },
-    {
-      "id": "exp-2",
-      "company": "Turuq",
-      "role": "Software Engineer",
-      "type": "Part-time",
-      "period": "Oct 2025 – Oct 2026",
-      "bullets": [
-        "Contributed to an embedded Shopify app built with Remix, React, and Node.js, which connects merchant storefronts to logistics through Webhooks and the GraphQL Admin API to process real-time events. Also designed a distributed OAuth token-vending and rotation system across 3 services (TypeScript) with HMAC-SHA256 request signing, replay-attack protection, in-process request coalescing, proactive refresh, and reactive HTTP 401 retries, which removed redundant token exchanges.",
-        "Moved the synchronous Shopify GraphQL fulfillment and financial settlement (markAsPaid) pipelines into asynchronous background workers with bounded concurrency, cost-aware rate-limit backoff, idempotent recovery, and MongoDB bulkWrite batching. That eliminated the 30s HTTP timeouts. Also designed and shipped bulk waybill generation, which cut manual processing time by 80%.",
-        "Worked on backend services for courier management (CMS) using Bun, Hono, Clerk, MongoDB, and Next.js for real-time tracking and dispatch. This included an immutable order-snapshot architecture with aggregation pipeline engines to preserve historical batch states, and a refactor of multi-step onboarding using ACID transactions and the Saga pattern.",
-        "Built an automated customer communication service on the Meta Cloud API: inbound and outbound messaging, stateful conversation workflows, and HMAC-verified webhooks for notifications and confirmations. Consolidated WhatsApp, SMS, and email into one TypeScript microservice using polymorphism, the Saga pattern, and a hot-reloadable multi-language template registry, so new channels and templates can be added with zero downtime.",
-        "Wrote a 54-test black-box integration suite with Vitest and Supertest. It exercises stateful conversational workflows (OTP verification, order confirmation, cancellation) over HTTP and checks MongoDB side effects and outbound Meta Graph API calls."
-      ],
-      "tech": [
-        "Remix",
-        "React",
-        "Node.js",
-        "TypeScript",
-        "GraphQL",
-        "Shopify",
-        "Bun",
-        "Hono",
-        "MongoDB",
-        "Clerk",
-        "Next.js",
-        "Meta API",
-        "Vitest",
-        "Supertest"
       ]
     },
     {
@@ -168,21 +181,6 @@
     },
     {
       "id": "exp-6",
-      "company": "QNB Egypt",
-      "role": "Full Stack Intern",
-      "type": "Internship",
-      "period": "Jul 2024",
-      "bullets": [
-        "Developed a customer survey platform in Java, XHTML, and MySQL where branch teams collect, store, and review structured customer feedback."
-      ],
-      "tech": [
-        "Java",
-        "XHTML",
-        "MySQL"
-      ]
-    },
-    {
-      "id": "exp-7",
       "company": "BVS Company",
       "role": "Technical Intern",
       "type": "Internship",
@@ -194,6 +192,21 @@
         "IBM DataPower",
         "ACH",
         "API Gateway"
+      ]
+    },
+    {
+      "id": "exp-7",
+      "company": "QNB Egypt",
+      "role": "Full Stack Intern",
+      "type": "Internship",
+      "period": "Jul 2024",
+      "bullets": [
+        "Developed a customer survey platform in Java, XHTML, and MySQL where branch teams collect, store, and review structured customer feedback."
+      ],
+      "tech": [
+        "Java",
+        "XHTML",
+        "MySQL"
       ]
     },
     {
@@ -252,10 +265,11 @@
         "MongoDB",
         "Redis",
         "RabbitMQ",
-        "Feign",
+        "OpenFeign",
         "Kubernetes",
         "Prometheus",
-        "Grafana"
+        "Grafana",
+        "Loki"
       ]
     },
     {
@@ -274,6 +288,7 @@
         "QLoRA",
         "LangChain",
         "Agentic AI",
+        "RAG",
         "NLP",
         "Vector Search"
       ]
@@ -347,7 +362,9 @@
       "tech": [
         "Python",
         "Neo4j",
+        "Cypher",
         "LangChain",
+        "NER",
         "Explainable AI",
         "Streamlit"
       ]
@@ -478,16 +495,40 @@
           "TypeScript",
           "REST APIs",
           "GraphQL",
-          "OAuth 2.0",
           "Microservices",
           "Event-Driven Architecture",
           "Saga Pattern",
           "Message Queues (Kafka, RabbitMQ)",
+          "OpenFeign",
           "Webhooks",
-          "WSO2",
+          "WSO2 Micro Integrator",
+          "WSO2 API Gateway",
           "Apache Camel",
           "IBM DataPower",
-          "Keycloak"
+          "Shopify Bulk Operations",
+          "Meta Cloud API",
+          "Meta WhatsApp Flows",
+          "SMSMisr",
+          "Chatbase API v2",
+          "Zod"
+        ]
+      },
+      {
+        "name": "Enterprise CRM & Power Platform",
+        "skills": [
+          "Microsoft Dynamics 365 CE",
+          "Microsoft Dataverse",
+          "Power Apps (Model-Driven Apps)",
+          "Microsoft Power Automate",
+          "Dynamics 365 Sales",
+          "Dynamics 365 Plugins",
+          "Custom Workflow Activities",
+          "Microsoft.Xrm.Sdk",
+          "Microsoft.Xrm.Tooling.Connector",
+          "Dynamics 365 Client API",
+          "Power Apps Maker Portal",
+          "Power Platform Admin Center",
+          "Visual Studio"
         ]
       },
       {
@@ -496,18 +537,38 @@
           "PyTorch",
           "TensorFlow (Familiar)",
           "Scikit-learn",
+          "Pandas",
           "Computer Vision",
           "NLP",
           "LLMs",
           "LangChain",
           "Agentic AI",
           "RAG Systems",
+          "Graph-RAG",
           "QLoRA Fine-Tuning",
           "Prompt Engineering",
           "Model Training & Optimization",
           "Hyperparameter Tuning (Optuna)",
           "Vision Transformers (ViT)",
-          "Explainable AI (SHAP, LIME)"
+          "Explainable AI (SHAP, LIME)",
+          "Microsoft 365 Copilot",
+          "AI Agent Orchestration"
+        ]
+      },
+      {
+        "name": "Security, Identity & Protocols",
+        "skills": [
+          "OAuth 2.0",
+          "JWT",
+          "Clerk",
+          "Keycloak (SSO)",
+          "RBAC",
+          "HMAC-SHA256 Signing",
+          "Replay-Attack Protection",
+          "RSA/AES Encryption",
+          "BCrypt",
+          "SHA-256/Base64 Signing",
+          "PII Projection Whitelisting"
         ]
       },
       {
@@ -540,23 +601,28 @@
         ]
       },
       {
-        "name": "Frontend",
+        "name": "Frontend & Mobile",
         "skills": [
           "React",
           "Remix",
           "Next.js",
+          "Shopify Polaris",
+          "React Native",
+          "Expo",
+          "Streamlit",
           "JavaScript",
           "HTML5",
           "CSS3",
           "Responsive Design",
-          "Accessibility (WCAG)"
+          "RTL Localization",
+          "Web Accessibility (WCAG)"
         ]
       },
       {
         "name": "Cloud & DevOps",
         "skills": [
           "Docker",
-          "Kubernetes",
+          "Kubernetes (GKE)",
           "Git",
           "GitHub",
           "Linux",
@@ -587,14 +653,15 @@
         "skills": [
           "Java",
           "Python",
+          "C#",
           "JavaScript",
           "TypeScript",
           "C",
           "C++",
           "SQL",
           "VBA",
-          "HTML",
-          "CSS"
+          "HTML5",
+          "CSS3"
         ]
       },
       {
@@ -611,7 +678,11 @@
           "Design Patterns",
           "Data Structures and Algorithms",
           "Code Review",
+          "Root-Cause Analysis",
+          "Technical Troubleshooting",
           "Cross-Functional Collaboration",
+          "Active Listening",
+          "Technical Mentorship",
           "Networking",
           "Version Control"
         ]
@@ -620,6 +691,11 @@
   },
 
   "certifications": [
+    {
+      "title": "Microsoft Certified: AI Business Professional (Exam AB-730)",
+      "issuer": "Microsoft",
+      "date": "2026"
+    },
     {
       "title": "Data Structures and Algorithms",
       "issuer": "Microsoft",
